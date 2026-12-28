@@ -3,96 +3,62 @@
 {% include head.html %}
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="home-grid">
-    <aside class="visual-panel" aria-hidden="true">
-      <div class="visual-inner">
-        <svg class="scientific-sketch" viewBox="0 0 600 640" xmlns="http://www.w3.org/2000/svg" role="presentation">
-          <defs>
-            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e9e9e7" stroke-width=".6"/></pattern>
-            <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#242424" stroke-width="1.1"/></marker>
-          </defs>
-          <g fill="none" stroke="#272727" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Original diagram: a genome is read into a model, then a molecule is designed. -->
-            <path d="M131 153 C155 115 226 116 247 150 S261 222 223 251 S152 272 123 242 S104 185 131 153Z" stroke-width="1" stroke-dasharray="3 7"/>
-            <path d="M137 126 C208 145 130 195 201 215 S226 259 172 283 M204 127 C133 145 210 195 139 215 S114 259 168 283" stroke-width="2"/>
-            <path d="M148 137 L193 138 M151 154 L188 154 M163 174 L177 176 M160 193 L180 195 M145 211 L195 213 M137 232 L202 233 M145 250 L194 251 M158 267 L179 269"/>
-            <path d="M246 241 C277 221 275 192 306 180" marker-end="url(#arrow)" stroke-dasharray="5 5"/>
-            <rect x="300" y="110" width="195" height="170" rx="6" fill="url(#grid)" stroke-width="1.1"/>
-            <g stroke-width="1.05" opacity=".78">
-              <path d="M326 150 L375 137 L430 152 L470 130 M326 150 L375 188 L430 152 L470 200 M326 199 L375 137 L430 205 L470 200 M326 199 L375 188 L430 205 L470 130 M326 248 L375 188 L430 250 L470 200 M326 248 L375 240 L430 205 L470 251 M326 150 L375 240 L430 250 L470 251 M326 199 L375 240 L430 152 L470 251"/>
-            </g>
-            <g fill="white" stroke-width="1.6">
-              <circle cx="326" cy="150" r="7"/><circle cx="326" cy="199" r="7"/><circle cx="326" cy="248" r="7"/>
-              <circle cx="375" cy="137" r="7"/><circle cx="375" cy="188" r="7"/><circle cx="375" cy="240" r="7"/>
-              <circle cx="430" cy="152" r="7"/><circle cx="430" cy="205" r="7"/><circle cx="430" cy="250" r="7"/>
-              <circle cx="470" cy="130" r="7"/><circle cx="470" cy="200" r="7"/><circle cx="470" cy="251" r="7"/>
-            </g>
-            <path d="M396 286 C402 327 371 327 359 353" marker-end="url(#arrow)" stroke-dasharray="5 5"/>
-            <path d="M253 387 C270 363 300 355 324 377 C343 395 323 431 299 420 C276 409 284 373 312 374 C350 376 361 426 339 450 C323 466 288 454 286 431 C284 396 331 396 360 409 C394 423 413 395 398 370 C384 349 360 368 359 390 C357 429 403 451 394 484 C388 510 353 518 331 497 C312 479 342 454 367 464 C394 476 406 512 379 533 C352 555 315 527 292 512 C258 489 223 511 204 483 C181 449 221 414 247 433 C262 445 247 468 230 465 C195 457 194 397 228 386 C240 382 246 392 250 401" stroke-width="2.4"/>
-            <path d="M248 382 C239 354 199 360 182 388 C160 422 174 456 156 483 C146 497 128 499 113 494" stroke-dasharray="3 5" marker-end="url(#arrow)"/>
-            <path d="M108 494 L81 480 L57 497 L61 526 L90 537 L111 519 Z M111 519 L139 530 L161 513 L157 486 L131 477 L108 494" stroke-width="1.35"/>
-            <circle cx="81" cy="480" r="3.2" fill="#272727"/><circle cx="161" cy="513" r="3.2" fill="#272727"/>
-            <path d="M470 359 l9 18 20 3 -14 14 4 19 -19-9 -18 9 3-19 -14-14 20-3z M77 328 l6 12 13 2 -9 9 2 13 -12-6 -11 6 2-13 -9-9 13-2z" stroke-width="1.2"/>
-            <circle cx="511" cy="491" r="4"/><circle cx="102" cy="99" r="3"/><circle cx="504" cy="320" r="2"/>
-            <path d="M474 70 l6 0 m-3 -3 l0 6 M113 590 l9 0 m-4.5 -4.5 l0 9 M523 554 l8 0 m-4 -4 l0 8" stroke="#8a8a82"/>
-          </g>
-          <g font-family="Liberation Mono, monospace" fill="#30302e" font-size="12" letter-spacing="1.2">
-            <text x="119" y="101">01 / READ</text><text x="303" y="96">02 / LEARN</text><text x="262" y="569">03 / DESIGN</text>
-            <text x="112" y="299" fill="#77766f" font-size="10">A C G T · · ·</text>
-            <text x="339" y="298" fill="#77766f" font-size="10">f(sequence)</text>
-          </g>
-        </svg>
-        <div class="visual-caption">biology, through the lens of computation.</div>
+  <main id="main" class="profile">
+    <header class="profile-header">
+      <div class="identity">
+        <h1>Matthew<br>Nemeth</h1>
+        <img class="portrait" src="{{ '/images/me.jpg' | relative_url }}" alt="Matthew Nemeth" width="112" height="112" fetchpriority="high">
       </div>
-    </aside>
-    <main id="main" class="profile">
-      <header class="profile-header">
-        <div class="identity">
-          <h1>Matthew<br>Nemeth</h1>
-          <img class="portrait" src="{{ '/images/me.jpg' | relative_url }}" alt="Matthew Nemeth" width="112" height="112" fetchpriority="high">
-        </div>
-        <p class="role">PhD student, Systems Biology<br>Columbia University</p>
-        <p class="affiliation"><a href="https://www.aqlab.io/">AlQuraishi Lab</a> &amp; <a href="https://wanglab.c2b2.columbia.edu/">Wang Lab</a></p>
-        <nav class="contact-links" aria-label="Contact and profiles">
-          <a href="mailto:mn3243@cumc.columbia.edu">Email ↗</a><a href="https://www.linkedin.com/in/matthewnemeth6">LinkedIn ↗</a><a href="https://github.com/Mnemeth101">GitHub ↗</a><a href="https://www.decodingbio.com/">Decoding Bio ↗</a>
-        </nav>
-        <nav class="section-nav" aria-label="Sections"><a href="#research">Research</a><a href="#writing">Writing</a><a href="#photos">Photos</a><a href="#about">About</a></nav>
-      </header>
-      <p class="intro">Hey! I’m Matthew. I work on <strong>AI for protein and genome design</strong> at Columbia, where I am jointly advised by <a href="https://www.aqlab.io/">Mohammed AlQuraishi</a> and <a href="https://wanglab.c2b2.columbia.edu/">Harris Wang</a>. I’m interested in building tools that help us understand and engineer biology to improve medicine.</p>
-      <section id="research" class="section">
-        <h2 class="section-title">Selected research</h2>
-        <ul class="research-list">
-          <li><div><a class="entry-title" href="https://doi.org/10.1126/science.aea1820">Rapid directed evolution guided by protein language models and epistatic interactions</a><p>Tran, Nemeth, et al.<br>May 2026</p></div><span class="venue">Science</span></li>
-          <li><div><a class="entry-title" href="https://doi.org/10.1016/j.cels.2025.101487">Rewriting endogenous human transcripts with dual CRISPR-guided 3′ trans-splicing</a><p>Chandrasekaran et al.<br>February 2026</p></div><span class="venue">Cell Systems</span></li>
-          <li><div><a class="entry-title" href="https://doi.org/10.1126/science.ads0018">Simulating 500 million years of evolution with a language model</a><p>Hayes et al.<br>February 2025</p></div><span class="venue">Science</span></li>
-        </ul>
-      </section>
-      <section id="writing" class="section">
-        <div class="section-heading"><h2 class="section-title">Writing &amp; thoughts</h2><a href="{{ '/posts.html' | relative_url }}" class="small-link">Archive ↗</a></div>
-        <p class="section-note">Things I’ve read, heard, or thought about.</p>
-        <ul class="post-list">
-        {% for post in site.posts %}
-          <li><a class="entry-title" href="{{ post.url | relative_url }}">{{ post.title | strip_html | escape }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b %Y' }}</time></li>
+      <p class="role">PhD student, Systems Biology<br>Columbia University</p>
+      <p class="affiliation"><a href="https://www.aqlab.io/">AlQuraishi Lab</a> &amp; <a href="https://wanglab.c2b2.columbia.edu/">Wang Lab</a></p>
+      <nav class="contact-links" aria-label="Contact and profiles">
+        <a href="mailto:mn3243@cumc.columbia.edu">Email ↗</a><a href="https://www.linkedin.com/in/matthewnemeth6">LinkedIn ↗</a><a href="https://github.com/Mnemeth101">GitHub ↗</a><a href="https://www.decodingbio.com/">Decoding Bio ↗</a>
+        <a href="{{ site.data.substack.profile_url | escape }}">Substack ↗</a>
+      </nav>
+      <nav class="section-nav" aria-label="Sections"><a href="#research">Research</a><a href="#writing">Writing</a><a href="#photos">Photos</a><a href="#about">About</a></nav>
+    </header>
+    <p class="intro">Hey! I’m Matthew. I work on <strong>AI for protein and genome design</strong> at Columbia, where I am jointly advised by <a href="https://www.aqlab.io/">Mohammed AlQuraishi</a> and <a href="https://wanglab.c2b2.columbia.edu/">Harris Wang</a>. I’m interested in building tools that help us understand and engineer biology to improve medicine.</p>
+    <section id="research" class="section">
+      <h2 class="section-title">Selected research</h2>
+      <ul class="research-list">
+        <li><div><a class="entry-title" href="https://doi.org/10.1126/science.aea1820">Rapid directed evolution guided by protein language models and epistatic interactions</a><p>Tran, Nemeth, et al.<br>May 2026</p></div><span class="venue">Science</span></li>
+        <li><div><a class="entry-title" href="https://doi.org/10.1016/j.cels.2025.101487">Rewriting endogenous human transcripts with dual CRISPR-guided 3′ trans-splicing</a><p>Chandrasekaran et al.<br>February 2026</p></div><span class="venue">Cell Systems</span></li>
+        <li><div><a class="entry-title" href="https://doi.org/10.1126/science.ads0018">Simulating 500 million years of evolution with a language model</a><p>Hayes et al.<br>February 2025</p></div><span class="venue">Science</span></li>
+      </ul>
+    </section>
+    <section id="writing" class="section">
+      <div class="section-heading"><h2 class="section-title">Writing &amp; thoughts</h2><a href="{{ '/posts.html' | relative_url }}" class="small-link">Archive ↗</a></div>
+      <p class="section-note">Things I’ve read, heard, or thought about.</p>
+      <ul class="post-list">
+      {% for post in site.posts %}
+        <li><a class="entry-title" href="{{ post.url | relative_url }}">{{ post.title | strip_html | escape }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b %Y' }}</time></li>
+      {% endfor %}
+      </ul>
+      <p class="section-note">I also write about AI and biotechnology at <a href="https://www.decodingbio.com/">Decoding Bio ↗</a>.</p>
+      {% if site.data.substack.posts.size > 0 %}
+      <h3 class="section-title substack-title">Selected Substack posts</h3>
+      <ul class="post-list">
+        {% for post in site.data.substack.posts %}
+        <li><a class="entry-title" href="{{ post.url | escape }}">{{ post.title | escape }}</a></li>
         {% endfor %}
-        </ul>
-        <p class="section-note">I also write about AI and biotechnology at <a href="https://www.decodingbio.com/">Decoding Bio ↗</a>.</p>
-      </section>
-      <section id="about" class="section about">
-        <h2 class="section-title">A bit more about me</h2>
-        <p>I studied Bioengineering and Electrical Engineering &amp; Computer Sciences at UC Berkeley. Before Columbia, I worked on engineering gene-editing proteins in the <a href="https://arcinstitute.org/labs/hsulab">Hsu Lab</a> at Arc Institute and explored the intersection of biology and machine learning at Lux Capital.</p>
-        <p>Outside the lab, I enjoy writing, water polo, basketball, and exploring new places. This site is a home for both my research and the things I find myself thinking about.</p>
-        <details class="old-intro"><summary>My original introduction to this site</summary><div class="original-copy">{{ content }}</div></details>
-      </section>
-      <section id="photos" class="section">
-        <h2 class="section-title">Photos from the original site</h2>
-        <div class="photo-grid">
-          <a href="{{ '/images/delicatearch.jpg' | relative_url }}"><img src="{{ '/images/delicatearch.jpg' | relative_url }}" alt="Delicate Arch in Arches National Park" loading="lazy" width="1001" height="861"></a>
-          <a href="{{ '/images/post.jpg' | relative_url }}"><img src="{{ '/images/post.jpg' | relative_url }}" alt="A trail sign in a desert landscape" loading="lazy" width="2048" height="1968"></a>
-          <a href="{{ '/images/bench.jpg' | relative_url }}"><img src="{{ '/images/bench.jpg' | relative_url }}" alt="A bench overlooking a mountain landscape" loading="lazy" width="2048" height="1923"></a>
-        </div>
-      </section>
-      <footer class="footer"><span>Matthew Nemeth</span><a href="#main">Back to top ↑</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></footer>
-    </main>
-  </div>
+      </ul>
+      {% endif %}
+    </section>
+    <section id="about" class="section about">
+      <h2 class="section-title">A bit more about me</h2>
+      <p>I studied Bioengineering and Electrical Engineering &amp; Computer Sciences at UC Berkeley. Before Columbia, I worked on engineering gene-editing proteins in the <a href="https://arcinstitute.org/labs/hsulab">Hsu Lab</a> at Arc Institute and explored the intersection of biology and machine learning at Lux Capital.</p>
+      <p>Outside the lab, I enjoy writing, water polo, basketball, and exploring new places. This site is a home for both my research and the things I find myself thinking about.</p>
+      <details class="old-intro"><summary>My original introduction to this site</summary><div class="original-copy">{{ content }}</div></details>
+    </section>
+    <section id="photos" class="section">
+      <h2 class="section-title">Photos from the original site</h2>
+      <div class="photo-grid">
+        <a href="{{ '/images/delicatearch.jpg' | relative_url }}"><img src="{{ '/images/delicatearch.jpg' | relative_url }}" alt="Delicate Arch in Arches National Park" loading="lazy" width="1001" height="861"></a>
+        <a href="{{ '/images/post.jpg' | relative_url }}"><img src="{{ '/images/post.jpg' | relative_url }}" alt="A trail sign in a desert landscape" loading="lazy" width="2048" height="1968"></a>
+        <a href="{{ '/images/bench.jpg' | relative_url }}"><img src="{{ '/images/bench.jpg' | relative_url }}" alt="A bench overlooking a mountain landscape" loading="lazy" width="2048" height="1923"></a>
+      </div>
+    </section>
+    <footer class="footer"><span>Matthew Nemeth</span><a href="#main">Back to top ↑</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></footer>
+  </main>
 </body>
 </html>
