@@ -18,47 +18,72 @@
       <nav class="section-nav" aria-label="Sections"><a href="#research">Research</a><a href="#writing">Writing</a><a href="#photos">Photos</a><a href="#about">About</a></nav>
     </header>
     <p class="intro">Hey! I’m Matthew. I work on <strong>AI for protein and genome design</strong> at Columbia, where I am jointly advised by <a href="https://www.aqlab.io/">Mohammed AlQuraishi</a> and <a href="https://wanglab.c2b2.columbia.edu/">Harris Wang</a>. I’m interested in building tools that help us understand and engineer biology to improve medicine.</p>
-    <section id="research" class="section">
-      <h2 class="section-title">Selected research</h2>
-      <ul class="research-list">
-        <li><div><a class="entry-title" href="https://doi.org/10.1126/science.aea1820">Rapid directed evolution guided by protein language models and epistatic interactions</a><p>Tran, Nemeth, et al.<br>May 2026</p></div><span class="venue">Science</span></li>
-        <li><div><a class="entry-title" href="https://doi.org/10.1016/j.cels.2025.101487">Rewriting endogenous human transcripts with dual CRISPR-guided 3′ trans-splicing</a><p>Chandrasekaran et al.<br>February 2026</p></div><span class="venue">Cell Systems</span></li>
-        <li><div><a class="entry-title" href="https://doi.org/10.1126/science.ads0018">Simulating 500 million years of evolution with a language model</a><p>Hayes et al.<br>February 2025</p></div><span class="venue">Science</span></li>
-      </ul>
-    </section>
-    <section id="writing" class="section">
-      <div class="section-heading"><h2 class="section-title">Writing &amp; thoughts</h2><a href="{{ '/posts.html' | relative_url }}" class="small-link">Archive ↗</a></div>
-      <p class="section-note">Things I’ve read, heard, or thought about.</p>
-      <ul class="post-list">
-      {% for post in site.posts %}
-        <li><a class="entry-title" href="{{ post.url | relative_url }}">{{ post.title | strip_html | escape }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b %Y' }}</time></li>
-      {% endfor %}
-      </ul>
-      <p class="section-note">I also write about AI and biotechnology at <a href="https://www.decodingbio.com/">Decoding Bio ↗</a>.</p>
+    <div class="folder-browser section">
+      <div class="folder-shelf" role="group" aria-label="Homepage folders" hidden>
+        <button type="button" class="folder-button folder-research" aria-controls="research" aria-expanded="false">
+          <span class="folder-icon" aria-hidden="true"><span class="folder-paper"></span></span>
+          <span>Research</span>
+        </button>
+        <button type="button" class="folder-button folder-writing" aria-controls="writing" aria-expanded="false">
+          <span class="folder-icon" aria-hidden="true"><span class="folder-paper"></span></span>
+          <span>Writing</span>
+        </button>
+        {% if site.data.substack.posts.size > 0 %}
+        <button type="button" class="folder-button folder-substack" aria-controls="substack-posts" aria-expanded="false">
+          <span class="folder-icon" aria-hidden="true"><span class="folder-paper"></span></span>
+          <span>Substack</span>
+        </button>
+        {% endif %}
+        <button type="button" class="folder-button folder-photos" aria-controls="photos" aria-expanded="false">
+          <span class="folder-icon" aria-hidden="true"><span class="folder-paper"></span></span>
+          <span>Photos</span>
+        </button>
+      </div>
+      <section id="research" class="folder-panel folder-research" aria-labelledby="research-title" tabindex="-1">
+        <h2 id="research-title" class="section-title">Selected research</h2>
+        <ul class="research-list">
+          <li><div><a class="entry-title" href="https://doi.org/10.1126/science.aea1820">Rapid directed evolution guided by protein language models and epistatic interactions</a><p>Tran, Nemeth, et al.<br>May 2026</p></div><span class="venue">Science</span></li>
+          <li><div><a class="entry-title" href="https://doi.org/10.1016/j.cels.2025.101487">Rewriting endogenous human transcripts with dual CRISPR-guided 3′ trans-splicing</a><p>Chandrasekaran et al.<br>February 2026</p></div><span class="venue">Cell Systems</span></li>
+          <li><div><a class="entry-title" href="https://doi.org/10.1126/science.ads0018">Simulating 500 million years of evolution with a language model</a><p>Hayes et al.<br>February 2025</p></div><span class="venue">Science</span></li>
+        </ul>
+      </section>
+      <section id="writing" class="folder-panel folder-writing" aria-labelledby="writing-title" tabindex="-1">
+        <div class="section-heading"><h2 id="writing-title" class="section-title">Writing &amp; thoughts</h2><a href="{{ '/posts.html' | relative_url }}" class="small-link">Archive ↗</a></div>
+        <p class="section-note">Things I’ve read, heard, or thought about.</p>
+        <ul class="post-list">
+          {% for post in site.posts %}
+          <li><a class="entry-title" href="{{ post.url | relative_url }}">{{ post.title | strip_html | escape }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b %Y' }}</time></li>
+          {% endfor %}
+        </ul>
+        <p class="section-note">I also write about AI and biotechnology at <a href="https://www.decodingbio.com/">Decoding Bio ↗</a>.</p>
+      </section>
       {% if site.data.substack.posts.size > 0 %}
-      <h3 class="section-title substack-title">Selected Substack posts</h3>
-      <ul class="post-list">
-        {% for post in site.data.substack.posts %}
-        <li><a class="entry-title" href="{{ post.url | escape }}">{{ post.title | escape }}</a></li>
-        {% endfor %}
-      </ul>
+      <section id="substack-posts" class="folder-panel folder-substack" aria-labelledby="substack-title" tabindex="-1">
+        <h2 id="substack-title" class="section-title">Selected Substack posts</h2>
+        <ul class="post-list">
+          {% for post in site.data.substack.posts %}
+          <li><a class="entry-title" href="{{ post.url | escape }}">{{ post.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
       {% endif %}
-    </section>
+      <section id="photos" class="folder-panel folder-photos" aria-labelledby="photos-title" tabindex="-1">
+        <h2 id="photos-title" class="section-title">Photos from the original site</h2>
+        <div class="photo-grid">
+          <a href="{{ '/images/delicatearch.jpg' | relative_url }}"><img src="{{ '/images/delicatearch.jpg' | relative_url }}" alt="Delicate Arch in Arches National Park" loading="lazy" width="1001" height="861"></a>
+          <a href="{{ '/images/post.jpg' | relative_url }}"><img src="{{ '/images/post.jpg' | relative_url }}" alt="A trail sign in a desert landscape" loading="lazy" width="2048" height="1968"></a>
+          <a href="{{ '/images/bench.jpg' | relative_url }}"><img src="{{ '/images/bench.jpg' | relative_url }}" alt="A bench overlooking a mountain landscape" loading="lazy" width="2048" height="1923"></a>
+        </div>
+      </section>
+    </div>
     <section id="about" class="section about">
       <h2 class="section-title">A bit more about me</h2>
       <p>I studied Bioengineering and Electrical Engineering &amp; Computer Sciences at UC Berkeley. Before Columbia, I worked on engineering gene-editing proteins in the <a href="https://arcinstitute.org/labs/hsulab">Hsu Lab</a> at Arc Institute and explored the intersection of biology and machine learning at Lux Capital.</p>
       <p>Outside the lab, I enjoy writing, water polo, basketball, and exploring new places. This site is a home for both my research and the things I find myself thinking about.</p>
       <details class="old-intro"><summary>My original introduction to this site</summary><div class="original-copy">{{ content }}</div></details>
     </section>
-    <section id="photos" class="section">
-      <h2 class="section-title">Photos from the original site</h2>
-      <div class="photo-grid">
-        <a href="{{ '/images/delicatearch.jpg' | relative_url }}"><img src="{{ '/images/delicatearch.jpg' | relative_url }}" alt="Delicate Arch in Arches National Park" loading="lazy" width="1001" height="861"></a>
-        <a href="{{ '/images/post.jpg' | relative_url }}"><img src="{{ '/images/post.jpg' | relative_url }}" alt="A trail sign in a desert landscape" loading="lazy" width="2048" height="1968"></a>
-        <a href="{{ '/images/bench.jpg' | relative_url }}"><img src="{{ '/images/bench.jpg' | relative_url }}" alt="A bench overlooking a mountain landscape" loading="lazy" width="2048" height="1923"></a>
-      </div>
-    </section>
     <footer class="footer"><span>Matthew Nemeth</span><a href="#main">Back to top ↑</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></footer>
   </main>
+  <script src="{{ '/assets/js/home-folders.js' | relative_url }}" defer></script>
 </body>
 </html>
